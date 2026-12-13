@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Вечер встреч — выбирайте фильмы для уютного вечера. Популярные фильмы, подборки и избранное.">
+  <meta name="keywords" content="фильмы, смотреть фильмы, подборка фильмов, кино, Vecher Vstrech">
+  <meta name="author" content="Команда Vecher Vstrech">
+  <meta name="theme-color" content="#111111">
+  <title>Vecher Vstrech — выбери фильм на вечер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Vecher Vstrech — главная"><span class="brand-mark">V</span><span>vecher<span class="brand-light">-vstrech</span></span></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="active" href="#home">Главная</a>
+      <a href="#catalog">Фильмы</a>
+      <a href="#collections">Подборки</a>
+      <a href="#favorites">Избранное <span id="favorite-count" class="count">0</span></a>
+    </nav>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Открыть меню">☰</button>
+    <a class="header-cta" href="#catalog">Найти фильм <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> ВАШ СЛЕДУЮЩИЙ КИНОВЕЧЕР</p>
+        <h1>Вечер, который<br><span>запомнится.</span></h1>
+        <p class="hero-copy">Не тратьте время на долгий выбор. Найдите историю под настроение и устройте свой идеальный киносеанс.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#catalog"><span>▶</span> Смотреть каталог</a>
+          <a class="button button-ghost" href="#collections">Наши подборки</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> КИНО НАЧИНАЕТСЯ С ВЫБОРА</div>
+      </div>
+      <div class="hero-feature">
+        <span class="feature-label">ВЫБОР РЕДАКЦИИ</span>
+        <strong>Интерстеллар</strong>
+        <span class="feature-meta">2014&nbsp; · &nbsp;Фантастика&nbsp; · &nbsp;★ 8.7</span>
+      </div>
+      <div class="hero-pagination"><span class="pagination-active"></span><span></span><span></span></div>
+    </section>
+
+    <section class="section intro-strip">
+      <div><p class="eyebrow">МЕНЬШЕ ПОИСКА — БОЛЬШЕ КИНО</p><h2>Что будем смотреть <span>сегодня?</span></h2></div>
+      <p class="intro-aside">Большие истории, любимые жанры<br>и новые открытия — всё в одном месте.</p>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow">КОЛЛЕКЦИЯ</p><h2>Популярное <span>сейчас</span></h2></div>
+        <div class="catalog-tools">
+          <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Название фильма..." aria-label="Поиск фильма"></label>
+          <select id="genre-filter" aria-label="Фильтр по жанру">
+            <option value="all">Все жанры</option><option>Фантастика</option><option>Драма</option><option>Боевик</option><option>Комедия</option><option>Приключения</option><option>Триллер</option><option>Анимация</option>
+          </select>
+        </div>
+      </div>
+      <div class="genre-chips" id="genre-chips">
+        <button class="chip selected" data-genre="all">Все</button><button class="chip" data-genre="Фантастика">Фантастика</button><button class="chip" data-genre="Драма">Драма</button><button class="chip" data-genre="Боевик">Боевик</button><button class="chip" data-genre="Комедия">Комедия</button><button class="chip" data-genre="Анимация">Анимация</button>
+      </div>
+      <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+      <p class="empty-state hidden" id="empty-state">Ничего не найдено. Попробуйте изменить запрос.</p>
+    </section>
+
+    <section class="collections section" id="collections">
+      <div class="section-heading"><div><p class="eyebrow">НАСТРОЕНИЕ ВЕЧЕРА</p><h2>Готовые <span>подборки</span></h2></div><p class="intro-aside">Иногда достаточно просто<br>выбрать настроение.</p></div>
+      <div class="collection-grid">
+        <button class="collection-card collection-one" data-collection="Драма"><span>01 / ДЛЯ РАЗМЫШЛЕНИЙ</span><strong>Фильмы,<br>которые остаются</strong><i>Смотреть подборку ↗</i></button>
+        <button class="collection-card collection-two" data-collection="Фантастика"><span>02 / ДРУГИЕ МИРЫ</span><strong>За пределами<br>реальности</strong><i>Смотреть подборку ↗</i></button>
+        <button class="collection-card collection-three" data-collection="Комедия"><span>03 / ЛЁГКИЙ ВЕЧЕР</span><strong>Побольше<br>улыбок</strong><i>Смотреть подборку ↗</i></button>
+      </div>
+    </section>
+
+    <section class="section favorites-section" id="favorites">
+      <div class="section-heading"><div><p class="eyebrow">ВАША ЛИЧНАЯ КОЛЛЕКЦИЯ</p><h2>Избранное <span>♥</span></h2></div><p class="intro-aside">Сохраняйте фильмы, которые<br>хотите посмотреть позже.</p></div>
+      <div class="movie-grid" id="favorites-grid"></div>
+      <p class="favorites-empty" id="favorites-empty">Пока здесь пусто. Нажмите ♥ на карточке фильма, чтобы сохранить его.</p>
+    </section>
+
+    <section class="closing-banner">
+      <div><p class="eyebrow">ВАШ ВЕЧЕР УЖЕ ЖДЁТ</p><h2>Выбирайте историю.<br><span>Создавайте впечатления.</span></h2></div>
+      <a class="button button-primary" href="#catalog">Выбрать фильм <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#"><span class="brand-mark">V</span><span>vecher<span class="brand-light">-vstrech</span></span></a>
+    <p>Кино объединяет. Хороший вечер начинается здесь.</p>
+    <span class="copyright">© 2026 VECHER-VSTRECH</span>
+  </footer>
+
+  <div class="modal hidden" id="movie-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel"><button class="modal-close" id="modal-close" aria-label="Закрыть">×</button><div id="modal-content"></div></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
